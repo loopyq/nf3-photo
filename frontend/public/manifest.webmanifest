@@ -1,0 +1,11 @@
+{
+  "name": "NF3 Лента",
+  "short_name": "NF3 Лента",
+  "description": "Общая лента фото и видео с мероприятия — без регистрации, по ссылке или QR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf8f4",
+  "theme_color": "#24231f",
+  "lang": "ru"
+}

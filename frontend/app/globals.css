@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+  Палитра NF3 Лента — см. docs/PLAN.md (стиль) в корне проекта.
+  Не крем+терракота и не чёрный+неон (дефолты нейросетей) — тёплая бумага/крафт-картон
+  и единственный акцент: приглушённая латунь. Тёмная тема — "проявленная плёнка":
+  тёмный тёплый фон, латунь светлее и ярче (как подсветка в тёмном зале).
+*/
+:root {
+  --background: #faf8f4;
+  --foreground: #24231f;
+
+  --card: #efeae0;
+  --card-foreground: #24231f;
+
+  --popover: #fffdfa;
+  --popover-foreground: #24231f;
+
+  --primary: #9c7a3c;
+  --primary-foreground: #faf8f4;
+
+  --secondary: #e3dcc8;
+  --secondary-foreground: #24231f;
+
+  --muted: #e9e4d8;
+  --muted-foreground: #6b6656;
+
+  --accent: #e3dcc8;
+  --accent-foreground: #24231f;
+
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+
+  /* success/pine — статус "загружено", не входит в базовый набор shadcn, добавлено нами */
+  --success: #3f5d45;
+  --success-foreground: #ffffff;
+
+  --border: #dcd5c6;
+  --input: #dcd5c6;
+  --ring: #9c7a3c;
+
+  /* Штамп-печать — единственный второй акцент, кроме латуни, и только для него:
+     цвет штемпельной подушки (не путать с --destructive, у него другая роль). */
+  --stamp: #a13d2e;
+
+  --radius: 0.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #1c1b17;
+    --foreground: #ede9dd;
+
+    --card: #262420;
+    --card-foreground: #ede9dd;
+
+    --popover: #211f1b;
+    --popover-foreground: #ede9dd;
+
+    --primary: #d2a857;
+    --primary-foreground: #1c1b17;
+
+    --secondary: #33302a;
+    --secondary-foreground: #ede9dd;
+
+    --muted: #2c2a25;
+    --muted-foreground: #a69c87;
+
+    --accent: #33302a;
+    --accent-foreground: #ede9dd;
+
+    --destructive: #e5675f;
+    --destructive-foreground: #1c1b17;
+
+    --success: #6fa07c;
+    --success-foreground: #14251a;
+
+    --border: #35322b;
+    --input: #35322b;
+    --ring: #d2a857;
+
+    --stamp: #d9614a;
+  }
+}
+
+:root[data-theme="dark"] {
+  --background: #1c1b17;
+  --foreground: #ede9dd;
+  --card: #262420;
+  --card-foreground: #ede9dd;
+  --popover: #211f1b;
+  --popover-foreground: #ede9dd;
+  --primary: #d2a857;
+  --primary-foreground: #1c1b17;
+  --secondary: #33302a;
+  --secondary-foreground: #ede9dd;
+  --muted: #2c2a25;
+  --muted-foreground: #a69c87;
+  --accent: #33302a;
+  --accent-foreground: #ede9dd;
+  --destructive: #e5675f;
+  --destructive-foreground: #1c1b17;
+  --success: #6fa07c;
+  --success-foreground: #14251a;
+  --border: #35322b;
+  --input: #35322b;
+  --ring: #d2a857;
+  --stamp: #d9614a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-stamp: var(--stamp);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-display: var(--font-big-shoulders), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  /* Зерно картона — тонкий шум через feTurbulence, не картинка из библиотеки.
+     На глаз почти незаметно (альфа 0.05 зашита в саму SVG), но убирает ощущение
+     "плоского макета" — бумага должна на ощупь читаться бумагой. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/*
+  Билетная перфорация — сигнатурный элемент (см. components/TicketCard.tsx).
+  Позиционирование задаём здесь целиком, а не Tailwind-утилитами: этот бэйр-класс
+  вне @layer имеет приоритет выше generated-утилит Tailwind в любом случае
+  (правило каскадных @layer), поэтому top-0/bottom-0 на месте использования всё
+  равно проиграли бы — не смешиваем источники позиционирования для одного узла.
+*/
+.ticket-notch {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--background);
+  left: -11px;
+}
+.ticket-notch--top {
+  top: -11px;
+}
+.ticket-notch--bottom {
+  bottom: -11px;
+}
+
+/* Штамп-печать поверх билета — единственный по-настоящему смелый акцент на странице
+   (см. components/StampBadge.tsx). mix-blend-mode делает его похожим на настоящий
+   оттиск на бумаге, а не наклейку поверх. */
+.stamp-mark {
+  mix-blend-mode: var(--stamp-blend, normal);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .stamp-mark { --stamp-blend: screen; }
+}
+:root[data-theme="dark"] .stamp-mark { --stamp-blend: screen; }
+:root:not([data-theme="dark"]) .stamp-mark { --stamp-blend: multiply; }
+
+@keyframes stamp-in {
+  from { opacity: 0; transform: rotate(var(--stamp-rotate, -9deg)) scale(1.4); }
+  to { opacity: var(--stamp-opacity, 0.92); transform: rotate(var(--stamp-rotate, -9deg)) scale(1); }
+}
+@keyframes ticket-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes stub-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+/* Новая тумба в общей ленте (components/GuestGallery.tsx) — свежая загрузка
+   заметно появляется в сетке, не просто выскакивает без перехода. */
+@keyframes photo-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-ticket-in { animation: ticket-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-stamp-in { animation: stamp-in 0.6s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-stub-in { animation: stub-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-photo-in { animation: photo-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
